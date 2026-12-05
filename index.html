@@ -41,7 +41,10 @@
     font-weight:300;
     line-height:1.6;
     overflow-x:hidden;
+    opacity:0;
+    transition:opacity .45s ease;
   }
+  body.ready{opacity:1;}
 
   ::selection{background:var(--gold); color:var(--black);}
   a{color:inherit; text-decoration:none;}
@@ -138,6 +141,28 @@
   }
   .nav-cta:hover{transform:translateY(-1px); box-shadow:0 10px 24px -6px rgba(213,148,58,.7);}
 
+  /* ===== selector de idioma ===== */
+  .lang-switch{
+    display:flex; align-items:center; gap:2px; margin-left:4px;
+    padding:4px; border-radius:100px;
+    background:rgba(122,86,60,.1);
+  }
+  .lang-btn{
+    font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; font-weight:600;
+    color:var(--coffee); padding:6px 12px; border-radius:100px; border:none;
+    background:transparent; cursor:pointer;
+    transition:background .3s var(--ease), color .3s var(--ease);
+  }
+  .lang-btn:hover{color:var(--black);}
+  .lang-btn.active{
+    color:var(--black);
+    background:linear-gradient(135deg, var(--gold), var(--terracotta));
+  }
+  .lang-switch-mobile{
+    display:flex; align-items:center; gap:6px; margin-top:10px; padding:8px 16px;
+  }
+  .lang-switch-mobile .lang-btn{font-size:11.5px; padding:8px 16px;}
+
   /* ===== menú móvil ===== */
  .nav-toggle{
     display:none; width:38px; height:38px; border-radius:50%; border:none;
@@ -156,13 +181,13 @@
     background:var(--black);
     transition:transform .35s var(--ease), opacity .35s var(--ease);
 }
-  
+
   .nav-toggle span{top:50%; transform:translateY(-50%);}
   .nav-toggle span::before{top:-7px;}
   .nav-toggle span::after{top:7px;}
   .nav-toggle.open span{background:transparent;}
   .nav-toggle.open span::before{top:0; transform:rotate(45deg);}
-  .nav-toggle.open span::after{top:0; transform:rotate(-45deg);} 
+  .nav-toggle.open span::after{top:0; transform:rotate(-45deg);}
 
 
   .mobile-menu{
@@ -184,6 +209,43 @@
     transition:background .3s var(--ease);
   }
   .mobile-menu a:hover, .mobile-menu a:active{background:rgba(122,86,60,.1);}
+
+  /* ===== modal de bienvenida / idioma ===== */
+  .lang-modal{
+    position:fixed; inset:0; z-index:400; display:none; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .lang-modal.open{display:flex;}
+  .lang-modal-backdrop{
+    position:absolute; inset:0; background:rgba(17,17,17,.55);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  }
+  .lang-modal-card{
+    position:relative; z-index:2; width:min(440px, 92vw);
+    border-radius:30px; padding:48px 38px 38px; text-align:center;
+    background:linear-gradient(165deg, rgba(255,255,255,.75), rgba(255,255,255,.35));
+    animation:langRise .6s var(--ease) forwards;
+  }
+  @keyframes langRise{ from{opacity:0; transform:translateY(16px) scale(.97);} to{opacity:1; transform:translateY(0) scale(1);} }
+  .lang-modal-card img{width:64px; height:64px; margin:0 auto 20px; border-radius:50%; box-shadow:0 8px 20px -6px rgba(122,86,60,.4);}
+  .lang-modal-card h2{font-size:26px; margin-bottom:10px;}
+  .lang-modal-card p{color:var(--coffee); font-size:14px; margin-bottom:28px;}
+  .lang-options{display:flex; gap:12px; justify-content:center; flex-wrap:wrap;}
+  .lang-option{
+    flex:1; min-width:150px;
+    padding:16px 18px; border-radius:18px; border:1px solid rgba(122,86,60,.25);
+    background:rgba(255,255,255,.4); cursor:pointer;
+    font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--black); font-weight:600;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+  }
+  .lang-option:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(135deg, var(--gold), var(--terracotta));
+    box-shadow:0 12px 26px -10px rgba(213,148,58,.6);
+  }
+
+  /* ===== manchas de color de marca detrás del vidrio (dan profundidad y refracción) ===== */
+  .blob{position:absolute; border-radius:50%; filter:blur(60px); z-index:0; pointer-events:none;}
 
   /* ===== hero ===== */
   .hero{position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; padding-top:80px;}
@@ -470,43 +532,65 @@
 </head>
 <body>
 
+<!-- ============ MODAL DE IDIOMA ============ -->
+<div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-label="Selección de idioma / Language selection">
+  <div class="lang-modal-backdrop"></div>
+  <div class="lang-modal-card glass">
+    <img src="images/miraflores-logo.png" alt="Monograma Miraflores">
+    <h2>Bienvenido a Café Miraflores<br><span style="font-size:17px;">Welcome to Café Miraflores</span></h2>
+    <p>Selecciona tu idioma / Select your language</p>
+    <div class="lang-options">
+      <button class="lang-option" data-lang="es">Español</button>
+      <button class="lang-option" data-lang="en">English</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ NAV ============ -->
 <header class="site-nav" id="siteNav">
-  <a href="#top" class="nav-mark" aria-label="Miraflores, ir al inicio">
-    <img src="images/miraflores-logo.png" alt="Monograma Miraflores: la letra M integrada con un grano de café">
+  <a href="#top" class="nav-mark" aria-label="Miraflores, ir al inicio" data-i18n-aria="nav.home">
+    <img src="images/miraflores-logo.png" alt="Monograma Miraflores: la letra M integrada con un grano de café" data-i18n-alt="logo.alt">
     <span>Miraflores</span>
   </a>
   <nav class="links" aria-label="Navegación principal">
-    <a href="#territorio">Nuestro origen</a>
-    <a href="#finca">Que nos define</a>
-    <a href="#proceso">Proceso</a>
-    <a href="#galeria">Galería</a>
-    <a href="#perfil">Calidad</a>
-    <a href="#contacto" class="nav-cta">Contacto</a>
+    <a href="#territorio" data-i18n="nav.origen">Nuestro origen</a>
+    <a href="#finca" data-i18n="nav.finca">Que nos define</a>
+    <a href="#proceso" data-i18n="nav.proceso">Proceso</a>
+    <a href="#galeria" data-i18n="nav.galeria">Galería</a>
+    <a href="#perfil" data-i18n="nav.perfil">Calidad</a>
+    <a href="#contacto" class="nav-cta" data-i18n="nav.contacto">Contacto</a>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
   </nav>
   <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#top">Inicio</a>
-  <a href="#territorio">Nuestro origen</a>
-  <a href="#finca">Que nos define</a>
-  <a href="#proceso">Proceso</a>
-  <a href="#galeria">Galería</a>
-  <a href="#perfil">Calidad</a>
-  <a href="#contacto">Contacto</a>
+  <a href="#top" data-i18n="mobile.inicio">Inicio</a>
+  <a href="#territorio" data-i18n="nav.origen">Nuestro origen</a>
+  <a href="#finca" data-i18n="nav.finca">Que nos define</a>
+  <a href="#proceso" data-i18n="nav.proceso">Proceso</a>
+  <a href="#galeria" data-i18n="nav.galeria">Galería</a>
+  <a href="#perfil" data-i18n="nav.perfil">Calidad</a>
+  <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+  <div class="lang-switch lang-switch-mobile" id="langSwitchMobile">
+    <button class="lang-btn" data-lang="es">Español</button>
+    <button class="lang-btn" data-lang="en">English</button>
+  </div>
 </div>
 
 <!-- ============ NAV DE CAPÍTULOS ============ -->
 <nav class="chapter-nav" aria-label="Ir a capítulo">
-  <a href="#top" data-label="Inicio" class="active"></a>
-  <a href="#territorio" data-label="Nuestro origen"></a>
-  <a href="#finca" data-label="Que nos define"></a>
-  <a href="#proceso" data-label="Proceso"></a>
-  <a href="#galeria" data-label="Galería"></a>
-  <a href="#perfil" data-label="El café"></a>
-  <a href="#comprar" data-label="Comprar"></a>
-  <a href="#contacto" data-label="Contacto"></a>
+  <a href="#top" data-label="Inicio" class="active" data-i18n-label="mobile.inicio"></a>
+  <a href="#territorio" data-label="Nuestro origen" data-i18n-label="nav.origen"></a>
+  <a href="#finca" data-label="Que nos define" data-i18n-label="nav.finca"></a>
+  <a href="#proceso" data-label="Proceso" data-i18n-label="nav.proceso"></a>
+  <a href="#galeria" data-label="Galería" data-i18n-label="nav.galeria"></a>
+  <a href="#perfil" data-label="El café" data-i18n-label="perfil.eyebrow"></a>
+  <a href="#comprar" data-label="Comprar" data-i18n-label="chapter.comprar"></a>
+  <a href="#contacto" data-label="Contacto" data-i18n-label="nav.contacto"></a>
 </nav>
 
 <!-- ============ HERO ============ -->
@@ -518,14 +602,14 @@
     <svg viewBox="0 0 1440 500" preserveAspectRatio="none"><path d="M0 440 L150 400 L320 450 L500 390 L680 440 L860 380 L1040 440 L1220 400 L1440 440 L1440 500 L0 500 Z" fill="#D6A06F"/></svg>
   </div>
   <div class="hero-content">
-    <img class="hero-mark" src="images/miraflores-logo.png" alt="Monograma Miraflores: la letra M integrada con un grano de café">
+    <img class="hero-mark" src="images/miraflores-logo.png" alt="Monograma Miraflores: la letra M integrada con un grano de café" data-i18n-alt="logo.alt">
     <h1>Café Miraflores</h1>
-    <p class="hero-sub">Más que un café de especialidad, una expresión auténtica de las montañas Colombianas</p>
+    <p class="hero-sub" data-i18n="hero.sub">Más que un café de especialidad, una expresión auténtica de las montañas Colombianas</p>
     <p class="hero-place">La Merced · Caldas · Colombia</p>
     <div class="hero-badges">
-      <span class="hero-badge glass">83 puntos SCA</span>
-      <span class="hero-badge glass">Programa Nespresso AAA</span>
-      <span class="hero-badge glass">Café de especialidad</span>
+      <span class="hero-badge glass" data-i18n="hero.badge1">83 puntos SCA</span>
+      <span class="hero-badge glass" data-i18n="hero.badge2">Programa Nespresso AAA</span>
+      <span class="hero-badge glass" data-i18n="hero.badge3">Café de especialidad</span>
     </div>
   </div>
   <div class="scroll-cue"><div class="line"></div><span></span></div>
@@ -537,22 +621,22 @@
   <div class="blob" style="width:360px;height:360px;right:-100px;bottom:-60px;background:radial-gradient(circle, rgba(229,182,47,.45), rgba(229,182,47,0) 70%);" aria-hidden="true"></div>
   <div class="container territorio-grid">
     <div class="reveal reveal-1">
-      <span class="eyebrow">Nuestro origen</span>
-      <h2>Antes que una marca,<br>un lugar.</h2>
-      <p>La Finca Miraflores está ubicada en el departamento de Caldas, Colombia, donde las montañas de suelo volcánico, el clima fresco y la altitud de 1.800 metros sobre el nivel del mar crean las condiciones ideales para cultivar un café con identidad propia, es allí donde comienza est historia.
+      <span class="eyebrow" data-i18n="nav.origen">Nuestro origen</span>
+      <h2 data-i18n="territorio.h2">Antes que una marca,<br>un lugar.</h2>
+      <p data-i18n="territorio.p1">La Finca Miraflores está ubicada en el departamento de Caldas, Colombia, donde las montañas de suelo volcánico, el clima fresco y la altitud de 1.800 metros sobre el nivel del mar crean las condiciones ideales para cultivar un café con identidad propia, es allí donde comienza est historia.
 </p>
-      <p>No creamos Café Miraflores para representar un origen cualquiera, lo creamos para compartir el lugar y las personas que hacen posible nuestro café, porque creemos que el verdadero origen se descubre en cada taza.</p>
+      <p data-i18n="territorio.p2">No creamos Café Miraflores para representar un origen cualquiera, lo creamos para compartir el lugar y las personas que hacen posible nuestro café, porque creemos que el verdadero origen se descubre en cada taza.</p>
       <div class="specs">
-        <div class="spec-item glass"><div class="k">Finca</div><div class="v">Miraflores</div></div>
-        <div class="spec-item glass"><div class="k">Municipio</div><div class="v">La Merced, Caldas</div></div>
-        <div class="spec-item glass"><div class="k">Altitud</div><div class="v">1.800 m.s.n.m.</div></div>
-        <div class="spec-item glass"><div class="k">Tostión</div><div class="v">Media</div></div>
-        <div class="spec-item glass"><div class="k">Dulzor</div><div class="v">Caramelo, Chocolate</div></div>
-        <div class="spec-item glass"><div class="k">Puntaje SCA (Protocolos Specialty Coffee Association)</div><div class="v">83</div></div>
+        <div class="spec-item glass"><div class="k" data-i18n="spec.finca.k">Finca</div><div class="v">Miraflores</div></div>
+        <div class="spec-item glass"><div class="k" data-i18n="spec.municipio.k">Municipio</div><div class="v">La Merced, Caldas</div></div>
+        <div class="spec-item glass"><div class="k" data-i18n="spec.altitud.k">Altitud</div><div class="v" data-i18n="spec.altitud.v">1.800 m.s.n.m.</div></div>
+        <div class="spec-item glass"><div class="k" data-i18n="spec.tostion.k">Tostión</div><div class="v" data-i18n="spec.tostion.v">Media</div></div>
+        <div class="spec-item glass"><div class="k" data-i18n="spec.dulzor.k">Dulzor</div><div class="v" data-i18n="spec.dulzor.v">Caramelo, Chocolate</div></div>
+        <div class="spec-item glass"><div class="k" data-i18n="spec.sca.k">Puntaje SCA (Protocolos Specialty Coffee Association)</div><div class="v">83</div></div>
       </div>
     </div>
     <div class="reveal reveal-2 territorio-art">
-      <img src="images/territorio.jpg" alt="Paisaje de la finca Miraflores en La Merced, Caldas" loading="lazy">
+      <img src="images/territorio.jpg" alt="Paisaje de la finca Miraflores en La Merced, Caldas" loading="lazy" data-i18n-alt="territorio.alt">
     </div>
   </div>
 </section>
@@ -564,25 +648,25 @@
   <div class="blob" style="width:520px;height:520px;left:50%;top:-160px;transform:translateX(-50%);background:radial-gradient(circle, rgba(201,150,101,.45), rgba(201,150,101,0) 70%);" aria-hidden="true"></div>
   <div class="container">
     <div class="finca-header reveal reveal-1">
-      <span class="eyebrow">Lo que nos define</span>
-      <h2>Cultivado con propósito,<br>compartido con orgullo.</h2>
-      <p>Detrás de cada taza hay mucho más que un café de especialidad, hay un origen excepcional, un compromiso con la calidad y la misión de llevar verdadero café colombiano desde las montañas de Caldas, conservando toda su esencia en cada etapa del camino.</p>
+      <span class="eyebrow" data-i18n="finca.eyebrow">Lo que nos define</span>
+      <h2 data-i18n="finca.h2">Cultivado con propósito,<br>compartido con orgullo.</h2>
+      <p data-i18n="finca.p">Detrás de cada taza hay mucho más que un café de especialidad, hay un origen excepcional, un compromiso con la calidad y la misión de llevar verdadero café colombiano desde las montañas de Caldas, conservando toda su esencia en cada etapa del camino.</p>
     </div>
     <div class="pillars">
       <div class="pillar glass reveal reveal-1">
-        <span class="eyebrow">Calidad</span>
-        <h3>Especialidad respaldada por resultados</h3>
-        <p>Cada lote es cultivado y seleccionado con altos estándares de calidad, obteniendo 83 puntos SCA y formando parte del Programa Nespresso AAA, el cual asegura una cosecha de alta calidad mientras mejora la vida de los agricultores y protege el medio ambiente..</p>
+        <span class="eyebrow" data-i18n="pillar1.eyebrow">Calidad</span>
+        <h3 data-i18n="pillar1.h3">Especialidad respaldada por resultados</h3>
+        <p data-i18n="pillar1.p">Cada lote es cultivado y seleccionado con altos estándares de calidad, obteniendo 83 puntos SCA y formando parte del Programa Nespresso AAA, el cual asegura una cosecha de alta calidad mientras mejora la vida de los agricultores y protege el medio ambiente..</p>
       </div>
       <div class="pillar glass reveal reveal-2">
-        <span class="eyebrow">Frescura</span>
-        <h3>Molido o en grano, según tu método de preparación </h3>
-        <p>Cada preparación requiere una molienda diferente. Por eso, al momento de tu compra puedes elegir cómo deseas recibir tu café, conservando mejor su aroma y su sabor.</p>
+        <span class="eyebrow" data-i18n="pillar2.eyebrow">Frescura</span>
+        <h3 data-i18n="pillar2.h3">Molido o en grano, según tu método de preparación </h3>
+        <p data-i18n="pillar2.p">Cada preparación requiere una molienda diferente. Por eso, al momento de tu compra puedes elegir cómo deseas recibir tu café, conservando mejor su aroma y su sabor.</p>
       </div>
       <div class="pillar glass reveal reveal-3">
-        <span class="eyebrow">Experiencia</span>
-        <h3>Más que café, una conexión con Colombia </h3>
-        <p>Cada presentacion de Café Miraflores lleva consigo la historia de una finca cafetera en Colombia. Buscamos que cada taza acerque el auténtico sabor del café colombiano, la calidad y el trabajo detrás de cada cosecha.</p>
+        <span class="eyebrow" data-i18n="pillar3.eyebrow">Experiencia</span>
+        <h3 data-i18n="pillar3.h3">Más que café, una conexión con Colombia </h3>
+        <p data-i18n="pillar3.p">Cada presentacion de Café Miraflores lleva consigo la historia de una finca cafetera en Colombia. Buscamos que cada taza acerque el auténtico sabor del café colombiano, la calidad y el trabajo detrás de cada cosecha.</p>
       </div>
     </div>
   </div>
@@ -594,17 +678,17 @@
   <div class="blob" style="width:380px;height:380px;left:-110px;bottom:4%;background:radial-gradient(circle, rgba(229,182,47,.4), rgba(229,182,47,0) 70%);" aria-hidden="true"></div>
   <div class="container">
     <div class="proceso-header reveal reveal-1">
-      <span class="eyebrow">El proceso</span>
-      <h2>Del origen a tu taza.</h2>
-      <p>Cada cosecha de Café Miraflores sigue un proceso riguroso para preservar la calidad, el aroma y las características que nacen en nuestra finca. Desde la cosecha hasta el tueste, cada etapa tiene un propósito: llevar el verdadero sabor de un café colombiano.</p>
+      <span class="eyebrow" data-i18n="proceso.eyebrow">El proceso</span>
+      <h2 data-i18n="proceso.h2">Del origen a tu taza.</h2>
+      <p data-i18n="proceso.p">Cada cosecha de Café Miraflores sigue un proceso riguroso para preservar la calidad, el aroma y las características que nacen en nuestra finca. Desde la cosecha hasta el tueste, cada etapa tiene un propósito: llevar el verdadero sabor de un café colombiano.</p>
     </div>
     <div class="timeline">
-      <div class="step glass reveal reveal-1" data-img="images/proceso-cosecha.jpg" data-alt="Cosecha selectiva de café en la finca Miraflores" tabindex="0" role="button" aria-label="Ver foto de cosecha selectiva"><div class="num">01</div><div class="body"><h3>Cosecha selectiva</h3><p>Solo recolectamos cerezas que alcanzaron su punto óptimo de maduración, ese color rojo intenso que nos gusta. </p><span class="step-view">Ver foto ↗</span></div></div>
-      <div class="step glass reveal reveal-2" data-img="images/proceso-despulpado.jpg" data-alt="Maquina de despulpado" tabindex="0" role="button" aria-label="Ver foto de despulpado"><div class="num">02</div><div class="body"><h3>Despulpado</h3><p>La cereza del café pasa por el proceso de despulpe el mismo día de la cosecha, antes de que el calor del día altere el fruto recién recolectado.</p><span class="step-view">Ver foto ↗</span></div></div>
-      <div class="step glass reveal reveal-3" data-img="images/proceso-fermentacion1.jpg" data-alt="Seleccion cuidadosa buscando la mejor calidad del café" tabindex="0" role="button" aria-label="Ver foto de fermentación"><div class="num">03</div><div class="body"><h3>Fermentación controlada</h3><p>El mucílago se fermenta bajo tiempos y temperaturas, buscando el equilibrio de caracteriza su acidez.</p><span class="step-view">Ver foto ↗</span></div></div>
-      <div class="step glass reveal reveal-4" data-img="images/proceso-lavado.jpg" data-alt="Lavado del café en la finca Miraflores" tabindex="0" role="button" aria-label="Ver foto de lavado"><div class="num">04</div><div class="body"><h3>Lavado</h3><p>Se lava con agua natural hasta retirar por completo el mucílago fermentado.</p><span class="step-view">Ver foto ↗</span></div></div>
-      <div class="step glass reveal reveal-1" data-img="images/proceso-secado.jpg" data-alt="Secado al sol del café Miraflores" tabindex="0" role="button" aria-label="Ver foto de secado"><div class="num">05</div><div class="body"><h3>Secado al sol</h3><p>El grano se seca lentamente al sol, protegido de la lluvia, hasta llegar al porcentaje de humedad que buscamos.</p><span class="step-view">Ver foto ↗</span></div></div>
-      <div class="step glass reveal reveal-2" data-img="images/proceso-tueste.MP4" data-alt="Tueste del café Miraflores" tabindex="0" role="button" aria-label="Ver foto de tueste"><div class="num">06</div><div class="body"><h3>Trilla y tueste</h3><p>El tueste medio resalta la dulzura natural, la acidez equilibrada y las notas características de Café Miraflores.</p><span class="step-view">Ver foto ↗</span></div></div>
+      <div class="step glass reveal reveal-1" data-img="images/proceso-cosecha.jpg" data-alt="Cosecha selectiva de café en la finca Miraflores" data-i18n-alt="step1.alt" tabindex="0" role="button" aria-label="Ver foto de cosecha selectiva" data-i18n-aria="step1.aria"><div class="num">01</div><div class="body"><h3 data-i18n="step1.h3">Cosecha selectiva</h3><p data-i18n="step1.p">Solo recolectamos cerezas que alcanzaron su punto óptimo de maduración, ese color rojo intenso que nos gusta. </p><span class="step-view" data-i18n="verfoto">Ver foto ↗</span></div></div>
+      <div class="step glass reveal reveal-2" data-img="images/proceso-despulpado.jpg" data-alt="Maquina de despulpado" data-i18n-alt="step2.alt" tabindex="0" role="button" aria-label="Ver foto de despulpado" data-i18n-aria="step2.aria"><div class="num">02</div><div class="body"><h3 data-i18n="step2.h3">Despulpado</h3><p data-i18n="step2.p">La cereza del café pasa por el proceso de despulpe el mismo día de la cosecha, antes de que el calor del día altere el fruto recién recolectado.</p><span class="step-view" data-i18n="verfoto">Ver foto ↗</span></div></div>
+      <div class="step glass reveal reveal-3" data-img="images/proceso-fermentacion1.jpg" data-alt="Seleccion cuidadosa buscando la mejor calidad del café" data-i18n-alt="step3.alt" tabindex="0" role="button" aria-label="Ver foto de fermentación" data-i18n-aria="step3.aria"><div class="num">03</div><div class="body"><h3 data-i18n="step3.h3">Fermentación controlada</h3><p data-i18n="step3.p">El mucílago se fermenta bajo tiempos y temperaturas, buscando el equilibrio de caracteriza su acidez.</p><span class="step-view" data-i18n="verfoto">Ver foto ↗</span></div></div>
+      <div class="step glass reveal reveal-4" data-img="images/proceso-lavado.jpg" data-alt="Lavado del café en la finca Miraflores" data-i18n-alt="step4.alt" tabindex="0" role="button" aria-label="Ver foto de lavado" data-i18n-aria="step4.aria"><div class="num">04</div><div class="body"><h3 data-i18n="step4.h3">Lavado</h3><p data-i18n="step4.p">Se lava con agua natural hasta retirar por completo el mucílago fermentado.</p><span class="step-view" data-i18n="verfoto">Ver foto ↗</span></div></div>
+      <div class="step glass reveal reveal-1" data-img="images/proceso-secado.jpg" data-alt="Secado al sol del café Miraflores" data-i18n-alt="step5.alt" tabindex="0" role="button" aria-label="Ver foto de secado" data-i18n-aria="step5.aria"><div class="num">05</div><div class="body"><h3 data-i18n="step5.h3">Secado al sol</h3><p data-i18n="step5.p">El grano se seca lentamente al sol, protegido de la lluvia, hasta llegar al porcentaje de humedad que buscamos.</p><span class="step-view" data-i18n="verfoto">Ver foto ↗</span></div></div>
+      <div class="step glass reveal reveal-2" data-img="images/proceso-tueste.MP4" data-alt="Tueste del café Miraflores" data-i18n-alt="step6.alt" tabindex="0" role="button" aria-label="Ver foto de tueste" data-i18n-aria="step6.aria"><div class="num">06</div><div class="body"><h3 data-i18n="step6.h3">Trilla y tueste</h3><p data-i18n="step6.p">El tueste medio resalta la dulzura natural, la acidez equilibrada y las notas características de Café Miraflores.</p><span class="step-view" data-i18n="verfoto">Ver foto ↗</span></div></div>
     </div>
 
     <!--
@@ -613,10 +697,10 @@
       (o cambia el "src" por el nombre real de tu archivo).
     -->
     <div class="proceso-shots reveal reveal-3">
-      <div class="proceso-shot"><img src="images/proceso-fermentacion.jpg" alt="Flor del Café en floración." loading="lazy"><div class="gal-cap">Cosecha</div></div>
-      <div class="proceso-shot"><img src="images/proceso-cosecha.jpg" alt="Grano del café en su punto de recolección." loading="lazy"><div class="gal-cap">Maduración</div></div>
-      <div class="proceso-shot"><img src="images/proceso-secado.jpg" alt="Cada lote sigue su propio tiempo de secado, respetando las condiciones que garantizan una mejor taza." loading="lazy"><div class="gal-cap">Secado</div></div>
-      <div class="proceso-shot"><img src="images/proceso-finca.jpg" alt="Una vista que refleja el paisaje donde comienza la historia de cada cosecha." loading="lazy"><div class="gal-cap">Finca</div></div>
+      <div class="proceso-shot"><img src="images/proceso-fermentacion.jpg" alt="Flor del Café en floración." loading="lazy" data-i18n-alt="shot1.alt"><div class="gal-cap" data-i18n="shot1.cap">Cosecha</div></div>
+      <div class="proceso-shot"><img src="images/proceso-cosecha.jpg" alt="Grano del café en su punto de recolección." loading="lazy" data-i18n-alt="shot2.alt"><div class="gal-cap" data-i18n="shot2.cap">Maduración</div></div>
+      <div class="proceso-shot"><img src="images/proceso-secado.jpg" alt="Cada lote sigue su propio tiempo de secado, respetando las condiciones que garantizan una mejor taza." loading="lazy" data-i18n-alt="shot3.alt"><div class="gal-cap" data-i18n="shot3.cap">Secado</div></div>
+      <div class="proceso-shot"><img src="images/proceso-finca.jpg" alt="Una vista que refleja el paisaje donde comienza la historia de cada cosecha." loading="lazy" data-i18n-alt="shot4.alt"><div class="gal-cap" data-i18n="shot4.cap">Finca</div></div>
     </div>
   </div>
 </section>
@@ -634,42 +718,42 @@
   <div class="blob" style="width:460px;height:460px;left:-130px;top:-80px;background:radial-gradient(circle, rgba(213,148,58,.45), rgba(213,148,58,0) 70%);" aria-hidden="true"></div>
   <div class="container">
     <div class="galeria-header reveal reveal-1">
-      <span class="eyebrow">Galería</span>
-      <h2>El lugar donde nace  Café Miraflores.</h2>
-      <p>Antes de convertirse en café, cada taza comienza en un paisaje, un cultivo y un proceso. Esta galería reúne algunos de los lugares y detalles que hacen parte de la historia de Café Miraflores, desde las montañas de La Merced, Caldas, hasta cada etapa del cultivo y la producción.</p>
+      <span class="eyebrow" data-i18n="nav.galeria">Galería</span>
+      <h2 data-i18n="galeria.h2">El lugar donde nace  Café Miraflores.</h2>
+      <p data-i18n="galeria.p">Antes de convertirse en café, cada taza comienza en un paisaje, un cultivo y un proceso. Esta galería reúne algunos de los lugares y detalles que hacen parte de la historia de Café Miraflores, desde las montañas de La Merced, Caldas, hasta cada etapa del cultivo y la producción.</p>
     </div>
 
     <div class="gal-filters reveal reveal-2" role="tablist" aria-label="Filtrar galería">
-      <button class="gal-filter active" data-filter="todas">Todas</button>
-      <button class="gal-filter" data-filter="paisaje">Paisaje</button>
-      <button class="gal-filter" data-filter="cultivo">Cultivo</button>
-      <button class="gal-filter" data-filter="proceso">Proceso</button>
+      <button class="gal-filter active" data-filter="todas" data-i18n="filter.todas">Todas</button>
+      <button class="gal-filter" data-filter="paisaje" data-i18n="filter.paisaje">Paisaje</button>
+      <button class="gal-filter" data-filter="cultivo" data-i18n="filter.cultivo">Cultivo</button>
+      <button class="gal-filter" data-filter="proceso" data-i18n="nav.proceso">Proceso</button>
     </div>
 
     <div class="gal-grid reveal reveal-3" id="galGrid">
       <div class="gal-item wide tall" data-cat="paisaje">
-        <img src="imagenes/paisaje-01.jpg" alt="Un cultivo que crece entre montañas, clima fresco y naturaleza." loading="lazy">
-        <div class="gal-cap">Paisaje</div>
+        <img src="imagenes/paisaje-01.jpg" alt="Un cultivo que crece entre montañas, clima fresco y naturaleza." loading="lazy" data-i18n-alt="gal1.alt">
+        <div class="gal-cap" data-i18n="filter.paisaje">Paisaje</div>
       </div>
       <div class="gal-item" data-cat="paisaje">
-        <img src="imagenes/paisaje-02.jpg" alt="Cafetales que recorren las montañas y definen el paisaje de la región. " loading="lazy">
-        <div class="gal-cap">Paisaje</div>
+        <img src="imagenes/paisaje-02.jpg" alt="Cafetales que recorren las montañas y definen el paisaje de la región. " loading="lazy" data-i18n-alt="gal2.alt">
+        <div class="gal-cap" data-i18n="filter.paisaje">Paisaje</div>
       </div>
       <div class="gal-item" data-cat="cultivo">
-        <img src="imagenes/cafetal-1.mp4" alt="Cada fruto madura lentamente hasta alcanzar el momento ideal para su recolección. (6 a 8 meses)" loading="lazy">
-        <div class="gal-cap">Cultivo</div>
+        <img src="imagenes/cafetal-1.mp4" alt="Cada fruto madura lentamente hasta alcanzar el momento ideal para su recolección. (6 a 8 meses)" loading="lazy" data-i18n-alt="gal3.alt">
+        <div class="gal-cap" data-i18n="filter.cultivo">Cultivo</div>
       </div>
       <div class="gal-item tall" data-cat="cultivo">
-        <img src="imagenes/cultivo-02.jpg" alt="Cereza de café madurando en la rama" loading="lazy">
-        <div class="gal-cap">Cultivo</div>
+        <img src="imagenes/cultivo-02.jpg" alt="Cereza de café madurando en la rama" loading="lazy" data-i18n-alt="gal4.alt">
+        <div class="gal-cap" data-i18n="filter.cultivo">Cultivo</div>
       </div>
       <div class="gal-item" data-cat="proceso">
-        <img src="imagenes/proceso-01.jpg" alt="Cosecha selectiva de café en Miraflores" loading="lazy">
-        <div class="gal-cap">Proceso</div>
+        <img src="imagenes/proceso-01.jpg" alt="Cosecha selectiva de café en Miraflores" loading="lazy" data-i18n-alt="gal5.alt">
+        <div class="gal-cap" data-i18n="nav.proceso">Proceso</div>
       </div>
       <div class="gal-item wide" data-cat="proceso">
-        <img src="imagenes/proceso-02.jpg" alt="Nuestros granos de café extendidos en el solar donde se controla el sol directo y los dias lluviosos en su etapa de secado." loading="lazy">
-        <div class="gal-cap">Proceso</div>
+        <img src="imagenes/proceso-02.jpg" alt="Nuestros granos de café extendidos en el solar donde se controla el sol directo y los dias lluviosos en su etapa de secado." loading="lazy" data-i18n-alt="gal6.alt">
+        <div class="gal-cap" data-i18n="nav.proceso">Proceso</div>
       </div>
     </div>
   </div>
@@ -679,11 +763,11 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
   <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
   <div class="lightbox-frame">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">✕</button>
-    <button class="lightbox-prev" id="lightboxPrev" aria-label="Anterior">‹</button>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar" data-i18n-aria="lightbox.close">✕</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Anterior" data-i18n-aria="lightbox.prev">‹</button>
     <img id="lightboxImg" src="" alt="">
     <div class="lightbox-cap" id="lightboxCap"></div>
-    <button class="lightbox-next" id="lightboxNext" aria-label="Siguiente">›</button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Siguiente" data-i18n-aria="lightbox.next">›</button>
   </div>
 </div>
 
@@ -692,31 +776,31 @@
   <div class="blob" style="width:500px;height:500px;right:-140px;top:8%;background:radial-gradient(circle, rgba(229,182,47,.5), rgba(229,182,47,0) 70%);" aria-hidden="true"></div>
   <div class="container perfil-grid">
     <div class="reveal reveal-1">
-      <span class="eyebrow">El café</span>
-      <h2>Una calidad que habla por sí sola</h2>
+      <span class="eyebrow" data-i18n="perfil.eyebrow">El café</span>
+      <h2 data-i18n="perfil.h2">Una calidad que habla por sí sola</h2>
       <div class="score-badge">
         <span class="num">83</span>
-        <span class="lbl">Puntaje SCA en catación</span>
+        <span class="lbl" data-i18n="perfil.score.lbl">Puntaje SCA en catación</span>
       </div>
       <div class="cert-row">
         <span class="cert-tag glass">Nespresso AAA</span>
-        <span class="cert-tag glass">Café de especialidad</span>
-        <span class="cert-tag glass">Perfil dulce y cítrico</span>
+        <span class="cert-tag glass" data-i18n="hero.badge3">Café de especialidad</span>
+        <span class="cert-tag glass" data-i18n="perfil.cert3">Perfil dulce y cítrico</span>
       </div>
-      <p>Más que describir nuestro café, preferimos mostrar lo que lo hace único. Su perfil de taza, sus notas sensoriales y su proceso reflejan el origen y el cuidado con el que cultivamos cada cosecha.</p>
+      <p data-i18n="perfil.p">Más que describir nuestro café, preferimos mostrar lo que lo hace único. Su perfil de taza, sus notas sensoriales y su proceso reflejan el origen y el cuidado con el que cultivamos cada cosecha.</p>
     </div>
     <div class="reveal reveal-2 cupping-card glass">
       <div class="cc-head">
-        <span class="t1">Ficha de catación</span>
-        <span class="t2">Miraflores · Lote actual</span>
+        <span class="t1" data-i18n="cupping.t1">Ficha de catación</span>
+        <span class="t2" data-i18n="cupping.t2">Miraflores · Lote actual</span>
       </div>
-      <div class="bar-row" data-level="78"><div class="top"><span class="name">Fragancia / Aroma</span><span class="level">Media-alta</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
-      <div class="bar-row" data-level="76"><div class="top"><span class="name">Acidez</span><span class="level">Media-alta</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
-      <div class="bar-row" data-level="58"><div class="top"><span class="name">Cuerpo</span><span class="level">Medio</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
-      <div class="bar-row" data-level="30"><div class="top"><span class="name">Amargor</span><span class="level">Bajo</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+      <div class="bar-row" data-level="78"><div class="top"><span class="name" data-i18n="bar.fragancia">Fragancia / Aroma</span><span class="level" data-i18n="level.mediaalta1">Media-alta</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+      <div class="bar-row" data-level="76"><div class="top"><span class="name" data-i18n="bar.acidez">Acidez</span><span class="level" data-i18n="level.mediaalta2">Media-alta</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+      <div class="bar-row" data-level="58"><div class="top"><span class="name" data-i18n="bar.cuerpo">Cuerpo</span><span class="level" data-i18n="level.medio">Medio</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
+      <div class="bar-row" data-level="30"><div class="top"><span class="name" data-i18n="bar.amargor">Amargor</span><span class="level" data-i18n="level.bajo">Bajo</span></div><div class="bar-track"><div class="bar-fill"></div></div></div>
       <div class="notes-row">
-        <span class="note-tag">Cítricas</span>
-        <span class="note-tag">Dulzón</span>
+        <span class="note-tag" data-i18n="note.citricas">Cítricas</span>
+        <span class="note-tag" data-i18n="note.dulzon">Dulzón</span>
       </div>
     </div>
   </div>
@@ -732,32 +816,317 @@
             <img src="images/miraflores-logo.png" alt="Monograma Miraflores">
             <span>Miraflores</span>
           </div>
-          <p style="max-width:34ch;">Desde las montañas de La Merced, Caldas, llevamos un café cultivado con dedicación hasta Boston.
+          <p style="max-width:34ch;" data-i18n="footer.desc">Desde las montañas de La Merced, Caldas, llevamos un café cultivado con dedicación hasta Boston.
 Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible Café Miraflores.</p>
         </div>
         <div class="footer-col">
-          <span class="eyebrow">Origen</span>
+          <span class="eyebrow" data-i18n="footer.origen.eyebrow">Origen</span>
           <p>Vereda El Limón</p>
           <p>La Merced, Caldas</p>
           <p>Colombia</p>
         </div>
         <div class="footer-col">
-          <span class="eyebrow">Contacto</span>
+          <span class="eyebrow" data-i18n="nav.contacto">Contacto</span>
           <a href="https://instagram.com/cafemiraflorescol" target="_blank" rel="noopener">@cafemiraflorescol</a>
           <a href="tel:+18573109804">+1 857 310 9804</a>
           <a href="mailto:hola@miraflores.co">hola@miraflores.co</a>
-          <a href="#top">Volver Inicio</a>
+          <a href="#top" data-i18n="footer.volver">Volver Inicio</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© Miraflores. Caldas, Colombia</span>
-        <span>83 puntos SCA · Nespresso AAA · Café de calidad</span>
+        <span data-i18n="footer.bottom2">83 puntos SCA · Nespresso AAA · Café de calidad</span>
       </div>
     </div>
   </div>
 </footer>
 
 <script>
+  const translations = {
+    es: {
+      "nav.home": "Miraflores, ir al inicio",
+      "nav.origen": "Nuestro origen",
+      "nav.finca": "Que nos define",
+      "nav.proceso": "Proceso",
+      "nav.galeria": "Galería",
+      "nav.perfil": "Calidad",
+      "nav.contacto": "Contacto",
+      "mobile.inicio": "Inicio",
+      "chapter.comprar": "Comprar",
+      "logo.alt": "Monograma Miraflores: la letra M integrada con un grano de café",
+      "hero.sub": "Más que un café de especialidad, una expresión auténtica de las montañas Colombianas",
+      "hero.badge1": "83 puntos SCA",
+      "hero.badge2": "Programa Nespresso AAA",
+      "hero.badge3": "Café de especialidad",
+      "territorio.h2": "Antes que una marca,<br>un lugar.",
+      "territorio.p1": "La Finca Miraflores está ubicada en el departamento de Caldas, Colombia, donde las montañas de suelo volcánico, el clima fresco y la altitud de 1.800 metros sobre el nivel del mar crean las condiciones ideales para cultivar un café con identidad propia, es allí donde comienza est historia.",
+      "territorio.p2": "No creamos Café Miraflores para representar un origen cualquiera, lo creamos para compartir el lugar y las personas que hacen posible nuestro café, porque creemos que el verdadero origen se descubre en cada taza.",
+      "territorio.alt": "Paisaje de la finca Miraflores en La Merced, Caldas",
+      "spec.finca.k": "Finca",
+      "spec.municipio.k": "Municipio",
+      "spec.altitud.k": "Altitud",
+      "spec.altitud.v": "1.800 m.s.n.m.",
+      "spec.tostion.k": "Tostión",
+      "spec.tostion.v": "Media",
+      "spec.dulzor.k": "Dulzor",
+      "spec.dulzor.v": "Caramelo, Chocolate",
+      "spec.sca.k": "Puntaje SCA (Protocolos Specialty Coffee Association)",
+      "finca.eyebrow": "Lo que nos define",
+      "finca.h2": "Cultivado con propósito,<br>compartido con orgullo.",
+      "finca.p": "Detrás de cada taza hay mucho más que un café de especialidad, hay un origen excepcional, un compromiso con la calidad y la misión de llevar verdadero café colombiano desde las montañas de Caldas, conservando toda su esencia en cada etapa del camino.",
+      "pillar1.eyebrow": "Calidad",
+      "pillar1.h3": "Especialidad respaldada por resultados",
+      "pillar1.p": "Cada lote es cultivado y seleccionado con altos estándares de calidad, obteniendo 83 puntos SCA y formando parte del Programa Nespresso AAA, el cual asegura una cosecha de alta calidad mientras mejora la vida de los agricultores y protege el medio ambiente..",
+      "pillar2.eyebrow": "Frescura",
+      "pillar2.h3": "Molido o en grano, según tu método de preparación ",
+      "pillar2.p": "Cada preparación requiere una molienda diferente. Por eso, al momento de tu compra puedes elegir cómo deseas recibir tu café, conservando mejor su aroma y su sabor.",
+      "pillar3.eyebrow": "Experiencia",
+      "pillar3.h3": "Más que café, una conexión con Colombia ",
+      "pillar3.p": "Cada presentacion de Café Miraflores lleva consigo la historia de una finca cafetera en Colombia. Buscamos que cada taza acerque el auténtico sabor del café colombiano, la calidad y el trabajo detrás de cada cosecha.",
+      "proceso.eyebrow": "El proceso",
+      "proceso.h2": "Del origen a tu taza.",
+      "proceso.p": "Cada cosecha de Café Miraflores sigue un proceso riguroso para preservar la calidad, el aroma y las características que nacen en nuestra finca. Desde la cosecha hasta el tueste, cada etapa tiene un propósito: llevar el verdadero sabor de un café colombiano.",
+      "verfoto": "Ver foto ↗",
+      "step1.h3": "Cosecha selectiva",
+      "step1.p": "Solo recolectamos cerezas que alcanzaron su punto óptimo de maduración, ese color rojo intenso que nos gusta. ",
+      "step1.alt": "Cosecha selectiva de café en la finca Miraflores",
+      "step1.aria": "Ver foto de cosecha selectiva",
+      "step2.h3": "Despulpado",
+      "step2.p": "La cereza del café pasa por el proceso de despulpe el mismo día de la cosecha, antes de que el calor del día altere el fruto recién recolectado.",
+      "step2.alt": "Maquina de despulpado",
+      "step2.aria": "Ver foto de despulpado",
+      "step3.h3": "Fermentación controlada",
+      "step3.p": "El mucílago se fermenta bajo tiempos y temperaturas, buscando el equilibrio de caracteriza su acidez.",
+      "step3.alt": "Seleccion cuidadosa buscando la mejor calidad del café",
+      "step3.aria": "Ver foto de fermentación",
+      "step4.h3": "Lavado",
+      "step4.p": "Se lava con agua natural hasta retirar por completo el mucílago fermentado.",
+      "step4.alt": "Lavado del café en la finca Miraflores",
+      "step4.aria": "Ver foto de lavado",
+      "step5.h3": "Secado al sol",
+      "step5.p": "El grano se seca lentamente al sol, protegido de la lluvia, hasta llegar al porcentaje de humedad que buscamos.",
+      "step5.alt": "Secado al sol del café Miraflores",
+      "step5.aria": "Ver foto de secado",
+      "step6.h3": "Trilla y tueste",
+      "step6.p": "El tueste medio resalta la dulzura natural, la acidez equilibrada y las notas características de Café Miraflores.",
+      "step6.alt": "Tueste del café Miraflores",
+      "step6.aria": "Ver foto de tueste",
+      "shot1.alt": "Flor del Café en floración.",
+      "shot1.cap": "Cosecha",
+      "shot2.alt": "Grano del café en su punto de recolección.",
+      "shot2.cap": "Maduración",
+      "shot3.alt": "Cada lote sigue su propio tiempo de secado, respetando las condiciones que garantizan una mejor taza.",
+      "shot3.cap": "Secado",
+      "shot4.alt": "Una vista que refleja el paisaje donde comienza la historia de cada cosecha.",
+      "shot4.cap": "Finca",
+      "galeria.h2": "El lugar donde nace  Café Miraflores.",
+      "galeria.p": "Antes de convertirse en café, cada taza comienza en un paisaje, un cultivo y un proceso. Esta galería reúne algunos de los lugares y detalles que hacen parte de la historia de Café Miraflores, desde las montañas de La Merced, Caldas, hasta cada etapa del cultivo y la producción.",
+      "filter.todas": "Todas",
+      "filter.paisaje": "Paisaje",
+      "filter.cultivo": "Cultivo",
+      "gal1.alt": "Un cultivo que crece entre montañas, clima fresco y naturaleza.",
+      "gal2.alt": "Cafetales que recorren las montañas y definen el paisaje de la región. ",
+      "gal3.alt": "Cada fruto madura lentamente hasta alcanzar el momento ideal para su recolección. (6 a 8 meses)",
+      "gal4.alt": "Cereza de café madurando en la rama",
+      "gal5.alt": "Cosecha selectiva de café en Miraflores",
+      "gal6.alt": "Nuestros granos de café extendidos en el solar donde se controla el sol directo y los dias lluviosos en su etapa de secado.",
+      "lightbox.close": "Cerrar",
+      "lightbox.prev": "Anterior",
+      "lightbox.next": "Siguiente",
+      "perfil.eyebrow": "El café",
+      "perfil.h2": "Una calidad que habla por sí sola",
+      "perfil.score.lbl": "Puntaje SCA en catación",
+      "perfil.cert3": "Perfil dulce y cítrico",
+      "perfil.p": "Más que describir nuestro café, preferimos mostrar lo que lo hace único. Su perfil de taza, sus notas sensoriales y su proceso reflejan el origen y el cuidado con el que cultivamos cada cosecha.",
+      "cupping.t1": "Ficha de catación",
+      "cupping.t2": "Miraflores · Lote actual",
+      "bar.fragancia": "Fragancia / Aroma",
+      "bar.acidez": "Acidez",
+      "bar.cuerpo": "Cuerpo",
+      "bar.amargor": "Amargor",
+      "level.mediaalta1": "Media-alta",
+      "level.mediaalta2": "Media-alta",
+      "level.medio": "Medio",
+      "level.bajo": "Bajo",
+      "note.citricas": "Cítricas",
+      "note.dulzon": "Dulzón",
+      "footer.desc": "Desde las montañas de La Merced, Caldas, llevamos un café cultivado con dedicación hasta Boston.\nCada taza conserva el origen, la frescura y el trabajo de quienes hacen posible Café Miraflores.",
+      "footer.origen.eyebrow": "Origen",
+      "footer.volver": "Volver Inicio",
+      "footer.bottom2": "83 puntos SCA · Nespresso AAA · Café de calidad"
+    },
+    en: {
+      "nav.home": "Miraflores, go to home",
+      "nav.origen": "Our Origin",
+      "nav.finca": "What Defines Us",
+      "nav.proceso": "Process",
+      "nav.galeria": "Gallery",
+      "nav.perfil": "Quality",
+      "nav.contacto": "Contact",
+      "mobile.inicio": "Home",
+      "chapter.comprar": "Shop",
+      "logo.alt": "Miraflores monogram: the letter M integrated with a coffee bean",
+      "hero.sub": "More than specialty coffee — an authentic expression of the Colombian mountains",
+      "hero.badge1": "83 SCA Points",
+      "hero.badge2": "Nespresso AAA Program",
+      "hero.badge3": "Specialty Coffee",
+      "territorio.h2": "Before a brand,<br>a place.",
+      "territorio.p1": "Finca Miraflores is located in the department of Caldas, Colombia, where volcanic mountain soil, a cool climate, and an altitude of 1,800 meters above sea level create the ideal conditions to grow coffee with a character of its own — that's where this story begins.",
+      "territorio.p2": "We didn't create Café Miraflores to represent just any origin. We created it to share the place and the people who make our coffee possible, because we believe the true origin is discovered in every cup.",
+      "territorio.alt": "Landscape of Finca Miraflores in La Merced, Caldas",
+      "spec.finca.k": "Farm",
+      "spec.municipio.k": "Municipality",
+      "spec.altitud.k": "Altitude",
+      "spec.altitud.v": "1,800 m.a.s.l.",
+      "spec.tostion.k": "Roast",
+      "spec.tostion.v": "Medium",
+      "spec.dulzor.k": "Sweetness",
+      "spec.dulzor.v": "Caramel, Chocolate",
+      "spec.sca.k": "SCA Score (Specialty Coffee Association Protocols)",
+      "finca.eyebrow": "What Defines Us",
+      "finca.h2": "Grown with purpose,<br>shared with pride.",
+      "finca.p": "Behind every cup there's far more than specialty coffee — there's an exceptional origin, a commitment to quality, and a mission to bring authentic Colombian coffee from the mountains of Caldas, preserving its full essence every step of the way.",
+      "pillar1.eyebrow": "Quality",
+      "pillar1.h3": "Specialty backed by results",
+      "pillar1.p": "Every lot is grown and selected to high quality standards, earning 83 SCA points and forming part of the Nespresso AAA Program, which ensures a high-quality harvest while improving farmers' lives and protecting the environment.",
+      "pillar2.eyebrow": "Freshness",
+      "pillar2.h3": "Ground or whole bean, to match your brewing method",
+      "pillar2.p": "Every brewing method calls for a different grind. That's why, when you order, you can choose how you'd like to receive your coffee, keeping its aroma and flavor at their best.",
+      "pillar3.eyebrow": "Experience",
+      "pillar3.h3": "More than coffee, a connection to Colombia",
+      "pillar3.p": "Every package of Café Miraflores carries the story of a coffee farm in Colombia. We want every cup to bring you closer to the authentic flavor of Colombian coffee, the quality, and the work behind every harvest.",
+      "proceso.eyebrow": "The Process",
+      "proceso.h2": "From origin to your cup.",
+      "proceso.p": "Every harvest of Café Miraflores follows a rigorous process to preserve the quality, aroma, and character born on our farm. From harvest to roast, every stage has a purpose: delivering the true flavor of Colombian coffee.",
+      "verfoto": "View photo ↗",
+      "step1.h3": "Selective Harvest",
+      "step1.p": "We only pick cherries that have reached peak ripeness — that deep red color we look for.",
+      "step1.alt": "Selective coffee harvest at Finca Miraflores",
+      "step1.aria": "View selective harvest photo",
+      "step2.h3": "Pulping",
+      "step2.p": "The coffee cherry is pulped the same day it's harvested, before the day's heat can affect the freshly picked fruit.",
+      "step2.alt": "Pulping machine",
+      "step2.aria": "View pulping photo",
+      "step3.h3": "Controlled Fermentation",
+      "step3.p": "The mucilage ferments under controlled times and temperatures, seeking the balance that defines its acidity.",
+      "step3.alt": "Careful selection in search of the finest quality coffee",
+      "step3.aria": "View fermentation photo",
+      "step4.h3": "Washing",
+      "step4.p": "It's washed with natural water until the fermented mucilage is completely removed.",
+      "step4.alt": "Washing the coffee at Finca Miraflores",
+      "step4.aria": "View washing photo",
+      "step5.h3": "Sun Drying",
+      "step5.p": "The beans dry slowly in the sun, protected from rain, until they reach the moisture level we're looking for.",
+      "step5.alt": "Sun drying Café Miraflores coffee",
+      "step5.aria": "View drying photo",
+      "step6.h3": "Milling and Roasting",
+      "step6.p": "The medium roast brings out the natural sweetness, balanced acidity, and signature notes of Café Miraflores.",
+      "step6.alt": "Roasting Café Miraflores coffee",
+      "step6.aria": "View roasting photo",
+      "shot1.alt": "Coffee blossoms in flower.",
+      "shot1.cap": "Harvest",
+      "shot2.alt": "Coffee bean at peak picking time.",
+      "shot2.cap": "Ripening",
+      "shot3.alt": "Every lot follows its own drying time, respecting the conditions that guarantee a better cup.",
+      "shot3.cap": "Drying",
+      "shot4.alt": "A view that reflects the landscape where the story of every harvest begins.",
+      "shot4.cap": "Farm",
+      "galeria.h2": "The place where Café Miraflores is born.",
+      "galeria.p": "Before it becomes coffee, every cup begins in a landscape, a crop, and a process. This gallery brings together some of the places and details that are part of the story of Café Miraflores, from the mountains of La Merced, Caldas, to every stage of growing and production.",
+      "filter.todas": "All",
+      "filter.paisaje": "Landscape",
+      "filter.cultivo": "Crop",
+      "gal1.alt": "A crop that grows among mountains, cool climate, and nature.",
+      "gal2.alt": "Coffee fields that stretch across the mountains and define the region's landscape.",
+      "gal3.alt": "Each fruit ripens slowly until it reaches the ideal moment for picking. (6 to 8 months)",
+      "gal4.alt": "Coffee cherry ripening on the branch",
+      "gal5.alt": "Selective coffee harvest at Miraflores",
+      "gal6.alt": "Our coffee beans spread out on the drying patio, where direct sun and rainy days are carefully managed during the drying stage.",
+      "lightbox.close": "Close",
+      "lightbox.prev": "Previous",
+      "lightbox.next": "Next",
+      "perfil.eyebrow": "The Coffee",
+      "perfil.h2": "A quality that speaks for itself",
+      "perfil.score.lbl": "SCA Cupping Score",
+      "perfil.cert3": "Sweet and Citrus Profile",
+      "perfil.p": "Rather than just describing our coffee, we prefer to show what makes it unique. Its cup profile, sensory notes, and process reflect the origin and the care with which we grow every harvest.",
+      "cupping.t1": "Cupping Sheet",
+      "cupping.t2": "Miraflores · Current Lot",
+      "bar.fragancia": "Fragrance / Aroma",
+      "bar.acidez": "Acidity",
+      "bar.cuerpo": "Body",
+      "bar.amargor": "Bitterness",
+      "level.mediaalta1": "Medium-high",
+      "level.mediaalta2": "Medium-high",
+      "level.medio": "Medium",
+      "level.bajo": "Low",
+      "note.citricas": "Citrusy",
+      "note.dulzon": "Sweet",
+      "footer.desc": "From the mountains of La Merced, Caldas, we bring coffee grown with dedication all the way to Boston.\nEvery cup preserves the origin, freshness, and work of those who make Café Miraflores possible.",
+      "footer.origen.eyebrow": "Origin",
+      "footer.volver": "Back to Top",
+      "footer.bottom2": "83 SCA Points · Nespresso AAA · Quality Coffee"
+    }
+  };
+
+  const LANG_KEY = 'miraflores-lang';
+
+  function applyLanguage(lang){
+    const dict = translations[lang] || translations.es;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const key = el.getAttribute('data-i18n-alt');
+      if(dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if(dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(el => {
+      const key = el.getAttribute('data-i18n-label');
+      if(dict[key] !== undefined) el.setAttribute('data-label', dict[key]);
+    });
+
+    document.querySelectorAll('.lang-btn, .lang-option').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  function setLanguage(lang){
+    localStorage.setItem(LANG_KEY, lang);
+    applyLanguage(lang);
+  }
+
+  const savedLang = (() => {
+    try { return localStorage.getItem(LANG_KEY); } catch(e){ return null; }
+  })();
+
+  const langModal = document.getElementById('langModal');
+
+  if(savedLang){
+    applyLanguage(savedLang);
+  } else {
+    langModal.classList.add('open');
+    applyLanguage('es');
+  }
+
+  document.querySelectorAll('.lang-option').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setLanguage(btn.dataset.lang);
+      langModal.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.lang-switch .lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+  });
+
+  document.body.classList.add('ready');
+
   const nav = document.getElementById('siteNav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive:true });
 
