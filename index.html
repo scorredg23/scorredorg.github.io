@@ -141,6 +141,17 @@
   }
   .nav-cta:hover{transform:translateY(-1px); box-shadow:0 10px 24px -6px rgba(213,148,58,.7);}
 
+  /* ajuste del banner para que quepan todas las secciones + idioma */
+  nav.links a{white-space:nowrap;}
+  @media (min-width:861px) and (max-width:1240px){
+    header.site-nav{width:96vw; padding:10px 16px;}
+    .nav-mark span{display:none;}
+    nav.links{gap:2px;}
+    nav.links a{font-size:11px; letter-spacing:.06em; padding:8px 10px;}
+    .nav-cta{padding:9px 14px !important;}
+    .lang-btn{padding:6px 9px;}
+  }
+
   /* ===== selector de idioma ===== */
   .lang-switch{
     display:flex; align-items:center; gap:2px; margin-left:4px;
@@ -347,6 +358,22 @@
   .pillar .eyebrow{margin-bottom:16px; display:block;}
   .pillar h3{font-size:22px; margin-bottom:12px;}
   .pillar p{font-size:14.5px; color:var(--coffee);}
+
+  /* ===== ferias y stand ===== */
+  .ferias-header{max-width:640px; margin:0 auto 60px; text-align:center;}
+  .ferias-header h2{font-size:clamp(32px,4vw,50px); margin-top:14px;}
+  .ferias-header p{color:var(--coffee); margin-top:20px; font-size:16.5px;}
+  .ferias-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
+  .feria-card{border-radius:26px; transition:transform .5s var(--ease);}
+  .feria-card:hover{transform:translateY(-6px);}
+  .feria-img{aspect-ratio:4/3; overflow:hidden;}
+  .feria-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s var(--ease);}
+  .feria-card:hover .feria-img img{transform:scale(1.05);}
+  .feria-body{padding:28px 30px 32px;}
+  .feria-body .eyebrow{display:block; margin-bottom:14px;}
+  .feria-body h3{font-size:22px; margin-bottom:12px;}
+  .feria-body p{font-size:15px; color:var(--coffee);}
+  @media (max-width:860px){ .ferias-grid{grid-template-columns:1fr;} }
 
   /* ===== proceso ===== */
   .proceso-header{max-width:600px; margin-bottom:80px;}
@@ -555,6 +582,7 @@
   <nav class="links" aria-label="Navegación principal">
     <a href="#territorio" data-i18n="nav.origen">Nuestro origen</a>
     <a href="#finca" data-i18n="nav.finca">Que nos define</a>
+    <a href="#ferias" data-i18n="nav.ferias">Ferias</a>
     <a href="#proceso" data-i18n="nav.proceso">Proceso</a>
     <a href="#galeria" data-i18n="nav.galeria">Galería</a>
     <a href="#perfil" data-i18n="nav.perfil">Calidad</a>
@@ -571,6 +599,7 @@
   <a href="#top" data-i18n="mobile.inicio">Inicio</a>
   <a href="#territorio" data-i18n="nav.origen">Nuestro origen</a>
   <a href="#finca" data-i18n="nav.finca">Que nos define</a>
+  <a href="#ferias" data-i18n="nav.ferias">Ferias</a>
   <a href="#proceso" data-i18n="nav.proceso">Proceso</a>
   <a href="#galeria" data-i18n="nav.galeria">Galería</a>
   <a href="#perfil" data-i18n="nav.perfil">Calidad</a>
@@ -586,6 +615,7 @@
   <a href="#top" data-label="Inicio" class="active" data-i18n-label="mobile.inicio"></a>
   <a href="#territorio" data-label="Nuestro origen" data-i18n-label="nav.origen"></a>
   <a href="#finca" data-label="Que nos define" data-i18n-label="nav.finca"></a>
+  <a href="#ferias" data-label="Ferias" data-i18n-label="nav.ferias"></a>
   <a href="#proceso" data-label="Proceso" data-i18n-label="nav.proceso"></a>
   <a href="#galeria" data-label="Galería" data-i18n-label="nav.galeria"></a>
   <a href="#perfil" data-label="El café" data-i18n-label="perfil.eyebrow"></a>
@@ -668,6 +698,37 @@
         <h3 data-i18n="pillar3.h3">Más que café, una conexión con Colombia </h3>
         <p data-i18n="pillar3.p">Cada presentacion de Café Miraflores lleva consigo la historia de una finca cafetera en Colombia. Buscamos que cada taza acerque el auténtico sabor del café colombiano, la calidad y el trabajo detrás de cada cosecha.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FERIAS Y STAND ============ -->
+<section id="ferias" class="ferias">
+  <div class="blob" style="width:440px;height:440px;left:-120px;top:8%;background:radial-gradient(circle, rgba(229,182,47,.4), rgba(229,182,47,0) 70%);" aria-hidden="true"></div>
+  <div class="blob" style="width:400px;height:400px;right:-110px;bottom:4%;background:radial-gradient(circle, rgba(214,160,111,.5), rgba(214,160,111,0) 70%);" aria-hidden="true"></div>
+  <div class="container">
+    <div class="ferias-header reveal reveal-1">
+      <span class="eyebrow" data-i18n="ferias.eyebrow">Ferias y eventos</span>
+      <h2 data-i18n="ferias.h2">Nuestro café, también fuera de la finca.</h2>
+      <p data-i18n="ferias.p">Participamos en ferias y ofrecemos servicio de stand de café y bebidas, para que más personas conozcan Café Miraflores y lo prueben en la taza.</p>
+    </div>
+    <div class="ferias-grid">
+      <article class="feria-card glass reveal reveal-1">
+        <div class="feria-img"><img src="images/ferias.jpg" alt="Café Miraflores en una feria" loading="lazy" data-i18n-alt="feria1.alt"></div>
+        <div class="feria-body">
+          <span class="eyebrow" data-i18n="feria1.eyebrow">Ferias</span>
+          <h3 data-i18n="feria1.h3">Presencia en ferias</h3>
+          <p data-i18n="feria1.p">Participamos en ferias donde compartimos nuestra historia, nuestro origen y nuestro café directamente con quienes quieren conocerlo.</p>
+        </div>
+      </article>
+      <article class="feria-card glass reveal reveal-2">
+        <div class="feria-img"><img src="images/stand-cafe.jpg" alt="Stand de café y bebidas de Café Miraflores" loading="lazy" data-i18n-alt="feria2.alt"></div>
+        <div class="feria-body">
+          <span class="eyebrow" data-i18n="feria2.eyebrow">Stand</span>
+          <h3 data-i18n="feria2.h3">Stand de café y bebidas</h3>
+          <p data-i18n="feria2.p">Llevamos nuestro café a eventos con un stand de café y bebidas, para que cada persona pruebe Café Miraflores recién preparado.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -883,6 +944,18 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "pillar3.eyebrow": "Experiencia",
       "pillar3.h3": "Más que café, una conexión con Colombia ",
       "pillar3.p": "Cada presentacion de Café Miraflores lleva consigo la historia de una finca cafetera en Colombia. Buscamos que cada taza acerque el auténtico sabor del café colombiano, la calidad y el trabajo detrás de cada cosecha.",
+      "nav.ferias": "Ferias",
+      "ferias.eyebrow": "Ferias y eventos",
+      "ferias.h2": "Nuestro café, también fuera de la finca.",
+      "ferias.p": "Participamos en ferias y ofrecemos servicio de stand de café y bebidas, para que más personas conozcan Café Miraflores y lo prueben en la taza.",
+      "feria1.alt": "Café Miraflores en una feria",
+      "feria1.eyebrow": "Ferias",
+      "feria1.h3": "Presencia en ferias",
+      "feria1.p": "Participamos en ferias donde compartimos nuestra historia, nuestro origen y nuestro café directamente con quienes quieren conocerlo.",
+      "feria2.alt": "Stand de café y bebidas de Café Miraflores",
+      "feria2.eyebrow": "Stand",
+      "feria2.h3": "Stand de café y bebidas",
+      "feria2.p": "Llevamos nuestro café a eventos con un stand de café y bebidas, para que cada persona pruebe Café Miraflores recién preparado.",
       "proceso.eyebrow": "El proceso",
       "proceso.h2": "Del origen a tu taza.",
       "proceso.p": "Cada cosecha de Café Miraflores sigue un proceso riguroso para preservar la calidad, el aroma y las características que nacen en nuestra finca. Desde la cosecha hasta el tueste, cada etapa tiene un propósito: llevar el verdadero sabor de un café colombiano.",
@@ -995,6 +1068,18 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "pillar3.eyebrow": "Experience",
       "pillar3.h3": "More than coffee, a connection to Colombia",
       "pillar3.p": "Every package of Café Miraflores carries the story of a coffee farm in Colombia. We want every cup to bring you closer to the authentic flavor of Colombian coffee, the quality, and the work behind every harvest.",
+      "nav.ferias": "Fairs",
+      "ferias.eyebrow": "Fairs and Events",
+      "ferias.h2": "Our coffee, beyond the farm.",
+      "ferias.p": "We take part in fairs and offer a coffee and beverage stand service, so more people can get to know Café Miraflores and taste it in the cup.",
+      "feria1.alt": "Café Miraflores at a fair",
+      "feria1.eyebrow": "Fairs",
+      "feria1.h3": "Presence at fairs",
+      "feria1.p": "We take part in fairs where we share our story, our origin, and our coffee directly with those who want to get to know it.",
+      "feria2.alt": "Café Miraflores coffee and beverage stand",
+      "feria2.eyebrow": "Stand",
+      "feria2.h3": "Coffee and beverage stand",
+      "feria2.p": "We bring our coffee to events with a coffee and beverage stand, so everyone can taste Café Miraflores freshly prepared.",
       "proceso.eyebrow": "The Process",
       "proceso.h2": "From origin to your cup.",
       "proceso.p": "Every harvest of Café Miraflores follows a rigorous process to preserve the quality, aroma, and character born on our farm. From harvest to roast, every stage has a purpose: delivering the true flavor of Colombian coffee.",
