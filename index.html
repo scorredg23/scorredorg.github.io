@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Café Miraflores</title>
-<meta name="description" content="Miraflores es café de especialidad cultivado por una familia en la vereda El Limón, La Merced, Caldas. 83 puntos SCA, programa Nespresso AAA, notas cítricas y sabor dulzón.">
+<meta name="description" content="Miraflores es café de especialidad cultivado en La Merced, Caldas - Colombia 83 puntos SCA, programa Nespresso AAA, notas cítricas y sabor dulzón.">
 <link rel="icon" href="images/miraflores-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -366,7 +366,8 @@
   .ferias-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:26px;}
   .feria-card{border-radius:26px; transition:transform .5s var(--ease);}
   .feria-card:hover{transform:translateY(-6px);}
-  .feria-img{aspect-ratio:4/3; overflow:hidden;}
+  .ferias-header p + p{margin-top:14px;}
+  .feria-img{aspect-ratio:4/3; overflow:hidden; cursor:pointer;}
   .feria-img img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s var(--ease);}
   .feria-card:hover .feria-img img{transform:scale(1.05);}
   .feria-body{padding:28px 30px 32px;}
@@ -709,24 +710,25 @@
   <div class="container">
     <div class="ferias-header reveal reveal-1">
       <span class="eyebrow" data-i18n="ferias.eyebrow">Ferias y eventos</span>
-      <h2 data-i18n="ferias.h2">Nuestro café, también fuera de la finca.</h2>
-      <p data-i18n="ferias.p">Participamos en ferias y ofrecemos servicio de stand de café y bebidas, para que más personas conozcan Café Miraflores y lo prueben en la taza.</p>
+      <h2 data-i18n="ferias.h2">Compartimos lo que nos apasiona, taza a taza.</h2>
+      <p data-i18n="ferias.p">Llevamos la esencia de Café Miraflores a ferias, encuentros y eventos, creando espacios donde el café se convierte en una experiencia para compartir. Ofrecemos servicio de stand de café y bebidas, acercando los sabores de nuestra finca a nuevos lugares y personas.</p>
+      <p data-i18n="ferias.p2">Más que servir un café, queremos compartir lo que hay detrás de ella: nuestro origen, nuestra historia y el trabajo de quienes hacen posible taza.</p>
     </div>
     <div class="ferias-grid">
       <article class="feria-card glass reveal reveal-1">
-        <div class="feria-img"><img src="images/ferias.jpg" alt="Café Miraflores en una feria" loading="lazy" data-i18n-alt="feria1.alt"></div>
+        <div class="feria-img" tabindex="0" role="button" aria-label="Ver foto de ferias" data-i18n-aria="ferias.aria1"><img src="images/ferias.png" alt="Café Miraflores en una feria" loading="lazy" data-i18n-alt="feria1.alt"></div>
         <div class="feria-body">
           <span class="eyebrow" data-i18n="feria1.eyebrow">Ferias</span>
           <h3 data-i18n="feria1.h3">Presencia en ferias</h3>
-          <p data-i18n="feria1.p">Participamos en ferias donde compartimos nuestra historia, nuestro origen y nuestro café directamente con quienes quieren conocerlo.</p>
+          <p data-i18n="feria1.p">Participamos en ferias donde compartimos nuestro origen y nuestro café directamente con quienes quieren conocerlo.</p>
         </div>
       </article>
       <article class="feria-card glass reveal reveal-2">
-        <div class="feria-img"><img src="images/stand-cafe.jpg" alt="Stand de café y bebidas de Café Miraflores" loading="lazy" data-i18n-alt="feria2.alt"></div>
+        <div class="feria-img" tabindex="0" role="button" aria-label="Ver foto del stand de café y bebidas" data-i18n-aria="ferias.aria2"><img src="images/stand-cafe.jpg" alt="Stand de café y bebidas de Café Miraflores" loading="lazy" data-i18n-alt="feria2.alt"></div>
         <div class="feria-body">
           <span class="eyebrow" data-i18n="feria2.eyebrow">Stand</span>
           <h3 data-i18n="feria2.h3">Stand de café y bebidas</h3>
-          <p data-i18n="feria2.p">Llevamos nuestro café a eventos con un stand de café y bebidas, para que cada persona pruebe Café Miraflores recién preparado.</p>
+          <p data-i18n="feria2.p">Llevamos nuestro café a eventos con un stand y bebidas, para que cada persona pruebe un Café recién preparado.</p>
         </div>
       </article>
     </div>
@@ -905,6 +907,7 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
 <script>
   const translations = {
     es: {
+      "meta.desc": "Miraflores es café de especialidad cultivado en La Merced, Caldas - Colombia 83 puntos SCA, programa Nespresso AAA, notas cítricas y sabor dulzón.",
       "nav.home": "Miraflores, ir al inicio",
       "nav.origen": "Nuestro origen",
       "nav.finca": "Que nos define",
@@ -946,8 +949,12 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "pillar3.p": "Cada presentacion de Café Miraflores lleva consigo la historia de una finca cafetera en Colombia. Buscamos que cada taza acerque el auténtico sabor del café colombiano, la calidad y el trabajo detrás de cada cosecha.",
       "nav.ferias": "Ferias",
       "ferias.eyebrow": "Ferias y eventos",
-      "ferias.h2": "Nuestro café, también fuera de la finca.",
-      "ferias.p": "Participamos en ferias y ofrecemos servicio de stand de café y bebidas, para que más personas conozcan Café Miraflores y lo prueben en la taza.",
+      "ferias.h2": "Compartimos lo que nos apasiona, taza a taza.",
+      "ferias.p": "Llevamos la esencia de Café Miraflores a ferias, encuentros y eventos, creando espacios donde el café se convierte en una experiencia para compartir. Ofrecemos servicio de stand de café y bebidas, acercando los sabores de nuestra finca a nuevos lugares y personas.",
+      "ferias.p2": "Más que servir un café, queremos compartir lo que hay detrás de ella: nuestro origen, nuestra historia y el trabajo de quienes hacen posible taza.",
+      "ferias.igHint": "Toca de nuevo la imagen para ver nuestro Instagram ↗",
+      "ferias.aria1": "Ver foto de ferias",
+      "ferias.aria2": "Ver foto del stand de café y bebidas",
       "feria1.alt": "Café Miraflores en una feria",
       "feria1.eyebrow": "Ferias",
       "feria1.h3": "Presencia en ferias",
@@ -1029,6 +1036,7 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "footer.bottom2": "83 puntos SCA · Nespresso AAA · Café de calidad"
     },
     en: {
+      "meta.desc": "Miraflores is specialty coffee grown in La Merced, Caldas - Colombia. 83 SCA points, Nespresso AAA program, citrus notes and a sweet flavor.",
       "nav.home": "Miraflores, go to home",
       "nav.origen": "Our Origin",
       "nav.finca": "What Defines Us",
@@ -1070,8 +1078,12 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "pillar3.p": "Every package of Café Miraflores carries the story of a coffee farm in Colombia. We want every cup to bring you closer to the authentic flavor of Colombian coffee, the quality, and the work behind every harvest.",
       "nav.ferias": "Fairs",
       "ferias.eyebrow": "Fairs and Events",
-      "ferias.h2": "Our coffee, beyond the farm.",
-      "ferias.p": "We take part in fairs and offer a coffee and beverage stand service, so more people can get to know Café Miraflores and taste it in the cup.",
+      "ferias.h2": "We share what we love, cup by cup.",
+      "ferias.p": "We bring the essence of Café Miraflores to fairs, gatherings, and events, creating spaces where coffee becomes an experience to share. We offer a coffee and beverage stand service, bringing the flavors of our farm to new places and people.",
+      "ferias.p2": "More than serving a coffee, we want to share what's behind it: our origin, our story, and the work of those who make every cup possible.",
+      "ferias.igHint": "Tap the image again to visit our Instagram ↗",
+      "ferias.aria1": "View fairs photo",
+      "ferias.aria2": "View coffee and beverage stand photo",
       "feria1.alt": "Café Miraflores at a fair",
       "feria1.eyebrow": "Fairs",
       "feria1.h3": "Presence at fairs",
@@ -1159,6 +1171,8 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
   function applyLanguage(lang){
     const dict = translations[lang] || translations.es;
     document.documentElement.lang = lang;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if(metaDesc && dict['meta.desc']) metaDesc.setAttribute('content', dict['meta.desc']);
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
@@ -1292,7 +1306,11 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
     const data = getImgData(currentList[currentIndex]);
     lightboxImg.src = data.src;
     lightboxImg.alt = data.alt;
-    lightboxCap.textContent = data.alt;
+    const igMode = currentList.igMode === true;
+    lightboxImg.style.cursor = igMode ? 'pointer' : '';
+    lightboxCap.textContent = igMode
+      ? data.alt + ' · ' + (translations[document.documentElement.lang] || translations.es)['ferias.igHint']
+      : data.alt;
   }
   function openLightbox(list, index){
     currentList = list;
@@ -1328,6 +1346,24 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
         openLightbox(processSteps, processSteps.indexOf(it));
       }
     });
+  });
+
+  /* ===== ferias: 1er clic abre la imagen, 2do clic lleva al Instagram ===== */
+  const feriaImgs = Array.from(document.querySelectorAll('.feria-img'));
+  feriaImgs.igMode = true;
+  feriaImgs.forEach((it) => {
+    it.addEventListener('click', () => openLightbox(feriaImgs, feriaImgs.indexOf(it)));
+    it.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        openLightbox(feriaImgs, feriaImgs.indexOf(it));
+      }
+    });
+  });
+  lightboxImg.addEventListener('click', () => {
+    if(currentList.igMode === true){
+      window.open('https://www.instagram.com/cafemiraflorescol/', '_blank', 'noopener');
+    }
   });
 
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
