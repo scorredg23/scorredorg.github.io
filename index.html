@@ -544,6 +544,40 @@
   .footer-col .eyebrow{display:block; margin-bottom:14px;}
   .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:22px; border-top:1px solid rgba(122,86,60,.18); font-size:11.5px; color:var(--coffee); flex-wrap:wrap; gap:10px;}
 
+
+  /* ===== tarjetas de contacto (footer) ===== */
+  .footer-panel{padding:56px 34px 28px;}
+  .footer-top{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.1fr); gap:18px; align-items:stretch;}
+  .contact-card{border-radius:24px; padding:22px 22px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; transition:transform .45s var(--ease), box-shadow .45s var(--ease);}
+  a.contact-card:hover{transform:translateY(-5px); box-shadow:0 18px 38px -14px rgba(122,86,60,.35), inset 0 1px 0 rgba(255,255,255,.7);}
+  .cc-top{display:flex; align-items:center; gap:12px;}
+  .cc-ico{width:32px; height:32px; flex-shrink:0;}
+  .cc-title{font-size:13px; letter-spacing:.18em; font-weight:600; color:var(--coffee);}
+  .cc-num{font-family:var(--sans); font-size:20px; font-weight:600; color:var(--black); margin-top:4px; white-space:nowrap;}
+  .cc-lines{display:flex; flex-direction:column; font-size:13px; color:var(--coffee);}
+  .cc-handle{font-family:var(--sans); font-size:16px; font-weight:600; color:var(--black); white-space:nowrap;}
+  .cc-sub{font-size:13px; color:var(--coffee);}
+  .cc-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; align-self:flex-start;
+    margin-top:auto; padding:10px 20px; border-radius:100px;
+    font-size:14px; font-weight:500; color:var(--black); white-space:nowrap;
+    background:rgba(255,255,255,.65); border:1px solid rgba(255,255,255,.8);
+    box-shadow:0 6px 16px -8px rgba(122,86,60,.35);
+    transition:background .3s var(--ease);
+  }
+  a.contact-card:hover .cc-btn, a.cc-btn:hover{background:linear-gradient(135deg, var(--gold), var(--terracotta));}
+  .ig-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:4px;}
+  .ig-strip img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px; background:var(--sand-light);}
+  .cc-info .eyebrow{display:block; margin-bottom:2px;}
+  .cc-row{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--black); white-space:nowrap;}
+  .cc-row svg{width:20px; height:20px; flex-shrink:0; color:var(--coffee);}
+  .cc-row:hover{color:var(--coffee);}
+  .cc-home{align-self:stretch; font-size:13px; padding:10px 14px;}
+  .cc-home svg{width:18px; height:18px;}
+  @media (min-width:861px) and (max-width:1100px){
+    .footer-top{grid-template-columns:1fr 1fr;}
+  }
+
   @media (max-width:860px){
     nav.links{display:none;}
     .nav-toggle{display:block;}
@@ -716,11 +750,11 @@
     </div>
     <div class="ferias-grid">
       <article class="feria-card glass reveal reveal-1">
-        <div class="feria-img" tabindex="0" role="button" aria-label="Ver foto de ferias" data-i18n-aria="ferias.aria1"><img src="images/ferias.png" alt="Café Miraflores en una feria" loading="lazy" data-i18n-alt="feria1.alt"></div>
+        <div class="feria-img" tabindex="0" role="button" aria-label="Ver foto de ferias" data-i18n-aria="ferias.aria1"><img src="images/ferias.jpg" alt="Café Miraflores en una feria" loading="lazy" data-i18n-alt="feria1.alt"></div>
         <div class="feria-body">
           <span class="eyebrow" data-i18n="feria1.eyebrow">Ferias</span>
           <h3 data-i18n="feria1.h3">Presencia en ferias</h3>
-          <p data-i18n="feria1.p">Participamos en ferias donde compartimos nuestro origen y nuestro café directamente con quienes quieren conocerlo.</p>
+          <p data-i18n="feria1.p">Participamos en ferias donde compartimos nuestra historia, nuestro origen y nuestro café directamente con quienes quieren conocerlo.</p>
         </div>
       </article>
       <article class="feria-card glass reveal reveal-2">
@@ -728,7 +762,7 @@
         <div class="feria-body">
           <span class="eyebrow" data-i18n="feria2.eyebrow">Stand</span>
           <h3 data-i18n="feria2.h3">Stand de café y bebidas</h3>
-          <p data-i18n="feria2.p">Llevamos nuestro café a eventos con un stand y bebidas, para que cada persona pruebe un Café recién preparado.</p>
+          <p data-i18n="feria2.p">Llevamos nuestro café a eventos con un stand de café y bebidas, para que cada persona pruebe Café Miraflores recién preparado.</p>
         </div>
       </article>
     </div>
@@ -874,7 +908,7 @@
   <div class="container">
     <div class="footer-panel glass">
       <div class="footer-top">
-        <div>
+        <div class="footer-brand">
           <div class="footer-mark">
             <img src="images/miraflores-logo.png" alt="Monograma Miraflores">
             <span>Miraflores</span>
@@ -882,18 +916,45 @@
           <p style="max-width:34ch;" data-i18n="footer.desc">Desde las montañas de La Merced, Caldas, llevamos un café cultivado con dedicación hasta Boston.
 Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible Café Miraflores.</p>
         </div>
-        <div class="footer-col">
-          <span class="eyebrow" data-i18n="footer.origen.eyebrow">Origen</span>
-          <p>Vereda El Limón</p>
-          <p>La Merced, Caldas</p>
-          <p>Colombia</p>
-        </div>
-        <div class="footer-col">
+
+        <a class="contact-card glass cc-wa" href="https://wa.me/18573109804" target="_blank" rel="noopener" aria-label="Abrir WhatsApp" data-i18n-aria="footer.wa.aria">
+          <div class="cc-top">
+            <svg class="cc-ico" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#25D366"/><path d="M16 6.5a9.4 9.4 0 0 0-8 14.3L6.7 25.3l4.6-1.2A9.4 9.4 0 1 0 16 6.5Z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.6 12.2c.3-.5.8-.5 1.1 0l.8 1.4c.2.4.1.7-.2 1l-.5.5c.6 1.2 1.6 2.1 2.8 2.7l.5-.5c.3-.3.7-.4 1-.2l1.4.8c.5.3.5.8.1 1.2-.7.7-1.6.9-2.5.6-2.7-.9-4.7-2.9-5.5-5.5-.2-.9 0-1.5.5-2Z" fill="#fff"/></svg>
+            <span class="cc-title">WHATSAPP</span>
+          </div>
+          <div class="cc-num">(857) 310-9804</div>
+          <div class="cc-lines"><span data-i18n="footer.wa.l1">Atención y pedidos</span><span data-i18n="footer.wa.l2">Contacto directo</span></div>
+          <span class="cc-btn" data-i18n="footer.wa.btn">Escríbenos →</span>
+        </a>
+
+        <a class="contact-card glass cc-ig" href="https://www.instagram.com/cafemiraflorescol/" target="_blank" rel="noopener" aria-label="Abrir Instagram" data-i18n-aria="footer.ig.aria">
+          <div class="cc-top">
+            <svg class="cc-ico" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#igGrad)"/><rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21.2" cy="10.8" r="1.2" fill="#fff"/></svg>
+            <div><div class="cc-handle">@cafemiraflorescol</div><div class="cc-sub" data-i18n="footer.ig.sub">Síguenos en Instagram</div></div>
+          </div>
+          <span class="cc-btn" data-i18n="footer.ig.btn">Seguir</span>
+          <div class="ig-strip" aria-hidden="true">
+            <img src="images/territorio.jpg" alt="" loading="lazy">
+            <img src="imagenes/proceso-02.jpg" alt="" loading="lazy">
+            <img src="imagenes/cultivo-02.jpg" alt="" loading="lazy">
+            <img src="images/proceso-cosecha.jpg" alt="" loading="lazy">
+          </div>
+        </a>
+
+        <div class="contact-card glass cc-info">
           <span class="eyebrow" data-i18n="nav.contacto">Contacto</span>
-          <a href="https://instagram.com/cafemiraflorescol" target="_blank" rel="noopener">@cafemiraflorescol</a>
-          <a href="tel:+18573109804">+1 857 310 9804</a>
-          <a href="mailto:hola@miraflores.co">hola@miraflores.co</a>
-          <a href="#top" data-i18n="footer.volver">Volver Inicio</a>
+          <a class="cc-row" href="https://wa.me/18573109804" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 0-7.2 13l-1.1 4 4.1-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9.3 8.8c.2-.4.6-.4.9 0l.6 1.1c.2.3.1.6-.1.8l-.4.4c.5 1 1.3 1.7 2.3 2.2l.4-.4c.2-.2.5-.3.8-.1l1.1.6c.4.2.4.6.1.9-.5.5-1.2.7-1.9.5-2.2-.7-3.8-2.3-4.4-4.4-.1-.7 0-1.2.6-1.6Z"/></svg>
+            <span>(857) 310-9804</span>
+          </a>
+          <a class="cc-row" href="mailto:hola@miraflores.co">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>
+            <span>hola@miraflores.co</span>
+          </a>
+          <a class="cc-btn cc-home" href="#top">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
+            <span data-i18n="footer.volver">Volver al Inicio</span>
+          </a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -1032,7 +1093,14 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "note.dulzon": "Dulzón",
       "footer.desc": "Desde las montañas de La Merced, Caldas, llevamos un café cultivado con dedicación hasta Boston.\nCada taza conserva el origen, la frescura y el trabajo de quienes hacen posible Café Miraflores.",
       "footer.origen.eyebrow": "Origen",
-      "footer.volver": "Volver Inicio",
+      "footer.volver": "Volver al Inicio",
+      "footer.wa.aria": "Abrir WhatsApp",
+      "footer.wa.l1": "Atención y pedidos",
+      "footer.wa.l2": "Contacto directo",
+      "footer.wa.btn": "Escríbenos →",
+      "footer.ig.aria": "Abrir Instagram",
+      "footer.ig.sub": "Síguenos en Instagram",
+      "footer.ig.btn": "Seguir",
       "footer.bottom2": "83 puntos SCA · Nespresso AAA · Café de calidad"
     },
     en: {
@@ -1162,6 +1230,13 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
       "footer.desc": "From the mountains of La Merced, Caldas, we bring coffee grown with dedication all the way to Boston.\nEvery cup preserves the origin, freshness, and work of those who make Café Miraflores possible.",
       "footer.origen.eyebrow": "Origin",
       "footer.volver": "Back to Top",
+      "footer.wa.aria": "Open WhatsApp",
+      "footer.wa.l1": "Orders and support",
+      "footer.wa.l2": "Direct contact",
+      "footer.wa.btn": "Message us →",
+      "footer.ig.aria": "Open Instagram",
+      "footer.ig.sub": "Follow us on Instagram",
+      "footer.ig.btn": "Follow",
       "footer.bottom2": "83 SCA Points · Nespresso AAA · Quality Coffee"
     }
   };
