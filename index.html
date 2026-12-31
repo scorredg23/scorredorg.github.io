@@ -134,6 +134,9 @@
     transition:background .35s var(--ease), color .35s var(--ease);
   }
   nav.links a:hover{background:rgba(122,86,60,.1); color:var(--black);}
+  nav.links a.active{background:rgba(122,86,60,.14); color:var(--black); box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+  nav.links a.nav-cta.active{background:linear-gradient(135deg, var(--gold), var(--terracotta)); box-shadow:0 10px 24px -6px rgba(213,148,58,.7);}
+  .mobile-menu a.active{background:rgba(122,86,60,.12);}
   .nav-cta{
     font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--black);
     padding:10px 20px; border-radius:100px;
@@ -566,7 +569,7 @@
 
   /* ===== tarjetas de contacto (footer) ===== */
   .footer-panel{padding:56px 34px 28px;}
-  .footer-top{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.1fr); gap:18px; align-items:stretch;}
+  .footer-top{grid-template-columns:minmax(0,.85fr) minmax(0,.95fr) minmax(0,1.1fr) minmax(0,1.25fr); gap:18px; align-items:stretch;}
   .contact-card{border-radius:24px; padding:22px 22px 20px; display:flex; flex-direction:column; gap:12px; min-width:0; transition:transform .45s var(--ease), box-shadow .45s var(--ease);}
   a.contact-card:hover{transform:translateY(-5px); box-shadow:0 18px 38px -14px rgba(122,86,60,.35), inset 0 1px 0 rgba(255,255,255,.7);}
   .cc-top{display:flex; align-items:center; gap:12px;}
@@ -577,18 +580,19 @@
   .cc-handle{font-family:var(--sans); font-size:16px; font-weight:600; color:var(--black); white-space:nowrap;}
   .cc-sub{font-size:13px; color:var(--coffee);}
   .cc-btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px; align-self:flex-start;
-    margin-top:auto; padding:10px 20px; border-radius:100px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; align-self:stretch;
+    margin-top:auto; padding:11px 20px; border-radius:100px;
     font-size:14px; font-weight:500; color:var(--black); white-space:nowrap;
     background:rgba(255,255,255,.65); border:1px solid rgba(255,255,255,.8);
     box-shadow:0 6px 16px -8px rgba(122,86,60,.35);
     transition:background .3s var(--ease);
   }
   a.contact-card:hover .cc-btn, a.cc-btn:hover{background:linear-gradient(135deg, var(--gold), var(--terracotta));}
-  .ig-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:4px;}
+  .ig-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:6px 0 10px;}
   .ig-strip img{width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:12px; background:var(--sand-light);}
   .cc-info .eyebrow{display:block; margin-bottom:2px;}
-  .cc-row{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--black); white-space:nowrap;}
+  .cc-row{display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--black);}
+  .cc-text{min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.35;}
   .cc-row svg{width:20px; height:20px; flex-shrink:0; color:var(--coffee);}
   .cc-row:hover{color:var(--coffee);}
   .cc-home{align-self:stretch; font-size:13px; padding:10px 14px;}
@@ -953,13 +957,13 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
             <svg class="cc-ico" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#igGrad)"/><rect x="7.5" y="7.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="21.2" cy="10.8" r="1.2" fill="#fff"/></svg>
             <div><div class="cc-handle">@cafemiraflorescol</div><div class="cc-sub" data-i18n="footer.ig.sub">Síguenos en Instagram</div></div>
           </div>
-          <span class="cc-btn" data-i18n="footer.ig.btn">Seguir</span>
           <div class="ig-strip" aria-hidden="true">
             <img src="images/territorio.jpg" alt="" loading="lazy">
             <img src="imagenes/proceso-02.jpg" alt="" loading="lazy">
             <img src="imagenes/cultivo-02.jpg" alt="" loading="lazy">
             <img src="images/proceso-cosecha.jpg" alt="" loading="lazy">
           </div>
+          <span class="cc-btn" data-i18n="footer.ig.btn">Seguir</span>
         </a>
 
         <div class="contact-card glass cc-info">
@@ -970,7 +974,7 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
           </a>
           <a class="cc-row" href="mailto:Miraflorescoffeecol@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg>
-            <span>Miraflorescoffeecol@gmail.com</span>
+            <span class="cc-text">Miraflorescoffeecol@gmail.com</span>
           </a>
           <a class="cc-btn cc-home" href="#top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/></svg>
@@ -1276,7 +1280,10 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
     });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       const key = el.getAttribute('data-i18n-alt');
-      if(dict[key] !== undefined) el.setAttribute('alt', dict[key]);
+      if(dict[key] !== undefined){
+        el.setAttribute('alt', dict[key]);
+        if(el.hasAttribute('data-alt')) el.setAttribute('data-alt', dict[key]);
+      }
     });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => {
       const key = el.getAttribute('data-i18n-aria');
@@ -1358,17 +1365,26 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
   }));
 
   /* ===== capítulo activo ===== */
-  const chapters = document.querySelectorAll('#top, section, footer');
+  const chapters = Array.from(document.querySelectorAll('#top, section, footer')).filter(ch => ch.id);
   const dots = document.querySelectorAll('.chapter-nav a');
-  const chapterIo = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if(e.isIntersecting){
-        const id = e.target.id;
-        dots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === '#' + id));
-      }
+  const navLinks = document.querySelectorAll('nav.links a, .mobile-menu a');
+  function updateActiveChapter(){
+    const line = window.innerHeight * 0.4;
+    let current = chapters[0].id;
+    chapters.forEach(ch => { if(ch.getBoundingClientRect().top <= line) current = ch.id; });
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4){
+      current = chapters[chapters.length - 1].id;
+    }
+    dots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === '#' + current));
+    navLinks.forEach(a => {
+      const on = a.getAttribute('href') === '#' + current;
+      a.classList.toggle('active', on);
+      if(on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
-  }, { threshold: 0.5 });
-  chapters.forEach(ch => { if(ch.id) chapterIo.observe(ch); });
+  }
+  window.addEventListener('scroll', updateActiveChapter, { passive:true });
+  window.addEventListener('resize', updateActiveChapter);
+  updateActiveChapter();
 
   const revealEls = document.querySelectorAll('.reveal');
   const io = new IntersectionObserver((entries) => {
@@ -1413,7 +1429,7 @@ Cada taza conserva el origen, la frescura y el trabajo de quienes hacen posible 
   function getImgData(el){
     const img = el.querySelector('img');
     if(img) return { src: img.src, alt: img.alt };
-    return { src: el.dataset.img, alt: el.dataset.alt || '' };
+    return { src: el.dataset.img, alt: el.getAttribute('alt') || el.dataset.alt || '' };
   }
 
   function showAt(){
